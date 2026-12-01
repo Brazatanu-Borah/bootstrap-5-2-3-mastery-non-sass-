@@ -1,46 +1,123 @@
-/* Styled with standard CSS & Flexbox (until I learn Bootstrap's Grid & Utilities in Days 2–5) */
+/* ========================================================================================= 
+  Styled with standard CSS & Flexbox (until I learn Bootstrap's Grid & Utilities in Days 2–5)
+============================================================================================ */
 
-/* Header ===================== */
-.site-header {
+/* ==========================================================================
+   Module 01: Custom CSS3 (Zero Sass)
+   Loads AFTER Bootstrap 5.2.3 & Font Awesome 6.7.2 to win the CSS cascade.
+   ========================================================================== */
+
+/* Vanilla Flexbox Sticky-Footer Page Shell :
+   Turns <body> into a full-viewport vertical flex column */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+/* Header & Footer aligned with vanilla Flexbox */
+.site-header,
+.site-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  border-bottom: solid 1px #e2e8f0;
+  padding: 1rem 1.5rem;
+  background-color: #ffffff;
 }
 
-.brand-group {
+.site-header {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.site-footer {
+  border-top: 1px solid #dee2e6;
+  font-size: 0.875rem;
+  color: #6c757d;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Override Bootstrap Reboot's default blue underlined <a> link */
+.brand-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-}
-
-.brand-badge {
-  background-color: #1e293b;
-  color: #ffffff;
-  font-size: 0.85rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 50px;
-}
-
-.social-links {
-  display: flex;
-  gap: 1rem;
-  font-size: 1.25rem;
-}
-
-.social-links a {
-  color: #1e293b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #212529;
   text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-/* End: Header ===================== */
 
-
-
-/* Main Content ===================== */
-.main-content {
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 2rem;
+.brand-link:hover {
+  color: #212529;
+  opacity: 0.85;
+  transform: translateY(-1px);
 }
-/* End: Main Content ===================== */
+
+.brand-icon {
+  color: #0d6efd;
+  margin-right: 0.5rem;
+}
+
+.status-pill {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #198754;
+  background-color: #e8f5e9;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50rem;
+}
+
+/* Main Content: flex-grow: 1 absorbs spare vertical viewport space */
+.site-main {
+  flex-grow: 1;
+  padding: 3rem 1.5rem;
+}
+
+/* Responsive Fluid Container (100% on narrow mobile, capped at 45rem (720px) on desktop) */
+.content-wrapper {
+  width: 100%;
+  max-width: 45rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.eyebrow-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0d6efd;
+  margin-bottom: 0.5rem;
+}
+
+.intro-text {
+  font-size: 1.125rem;
+  color: #495057;
+  margin-bottom: 2rem;
+}
+
+.audit-card {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.audit-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.audit-card ul {
+  margin-bottom: 0;
+  color: #495057;
+}
+
+.audit-card li {
+  margin-bottom: 0.5rem;
+}

@@ -5,59 +5,85 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Module 1: Architecture & Reboot | Brazatanu Borah</title>
+    <title>Day 1: Setup, Cascade &amp; Reboot | FlowPulse</title>
 
-    <!-- Bootstrap 5.2.3 Compiled CSS -->
+    <!-- Bootstrap 5.2.3 Compiled CSS (Loaded first) [Placed first. It wipes inconsistent User-Agent browser defaults (via Reboot) and registers Bootstrap's root CSS custom properties (--bs-*)] -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" integrity="sha256-wLz3iY/cO4e6vKZ4zRmo4+9XDpMcgKOvv/zEU3OMlRo=" crossorigin="anonymous" />
 
-    <!-- Font Awesome 6.7.2 Free CSS -->
+    <!-- Font Awesome 6.7.2 Free CSS [Placed second. It registers @font-face vector icon definitions (.fa-solid, .fa-brands) without disturbing Bootstrap's base document styles.] -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous" />
 
-    <!-- Custom CSS (AFTER Bootstrap) -->
+    <!-- Custom Brand CSS (MUST come AFTER Bootstrap so our cascade wins) [Placed third and last. Because it sits at the bottom of <head>, our rules cleanly override Bootstrap Reboot defaults without ever needing !important.] -->
     <link rel="stylesheet" href="./css/custom.css" />
   </head>
 
-  <body>
+  <body id="top">
 
 
-    <!-- Plain semantic HTML styled with Flexbox in custom.css -->
+    <!-- Semantic Header styled with vanilla Flexbox -->
     <header class="site-header">
+      <a href="./index.html" class="brand-link">
+        <!-- aria-hidden="true" prevents screen readers from announcing decorative icon glyphs -->
+        <i class="fa-solid fa-wave-square brand-icon" aria-hidden="true"></i>
+        <span>FlowPulse</span>
+      </a>
 
-      <div class="brand-group">
-        <strong>Brazatanu Borah</strong>
-        <span class="brand-badge">Frontend Freelancer</span>
-      </div>
-
-      <nav class="social-links" aria-label="Social Media">
-        <!-- social links properly pair aria-label= on the <a> with aria-hidden="true" on the <i> elements (there is no visible text).
-          rel="noopener noreferrer" right next to target="_blank" (to prevent window.opener tabnabbing).
-          -->
-        <a href="https://github.com/Brazatanu-Borah" aria-label="GitHub Profile" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-        </a>
-        <a href="https://x.com/BrazatanuB" aria-label="X Profile" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-        </a>
-      </nav>
-
+      <span class="status-pill">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        BS 5.2.3 + FA 6.7.2 Active
+      </span>
     </header>
 
-    <main class="main-content">
-      <h1>
-        <!-- aria-hidden="true" on the <i> elements (there is visible text sitting next to the icon that gives semantic meaning, so screnreaders won't read the icon glyphs) -->
-        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Bootstrap 5.2.3 Reboot Check
-      </h1>
-      <p>
-        Reboot removed <code>margin-top</code>, set <code>box-sizing: border-box</code>, and applied the native OS font stack automatically.
-      </p>
+
+    <!-- Semantic Main Content Area -->
+    <main class="site-main">
+
+      <section class="content-wrapper">
+        <p class="eyebrow-label">Module 01 &bull; Deliverable 1</p>
+        <h1>Semantic Starter Boilerplate</h1>
+        <p class="intro-text">
+          None of the HTML tags on this page use Bootstrap layout classes yet—every clean font style, <code>box-sizing: border-box</code> rule, and zero-margin screen edge comes directly from Bootstrap Reboot running automatically.
+        </p>
+
+        <article class="audit-card">
+          <h2>
+            <i class="fa-solid fa-layer-group brand-icon" aria-hidden="true"></i>
+            3-Layer Cascade &amp; Reboot Verification
+          </h2>
+          <ul>
+            <li><strong>Layer 1 (Bootstrap 5.2.3):</strong> Normalized raw HTML5 tags via Reboot and enforced <code>box-sizing: border-box</code>.</li>
+            <li><strong>Layer 2 (Font Awesome 6.7.2):</strong> Loaded scalable vector icons with <code>aria-hidden="true"</code> for screen-reader cleanliness.</li>
+            <li><strong>Layer 3 (Custom <code>styles.css</code>):</strong> Overrode Reboot's default blue underlined <code>&lt;a&gt;</code> links and built the vanilla Flexbox sticky-footer shell.</li>
+          </ul>
+        </article>
+      </section>
+
     </main>
 
+    
+    <!-- Semantic Header styled with vanilla Flexbox -->
+    <footer class="site-footer">
+      <span>FlowPulse B2B SaaS Architecture</span>
+      <span><i class="fa-brands fa-github" aria-hidden="true"></i> Day 1 of 12</span>
+    </footer>
 
 
 
 
-    <!-- Bootstrap 5.2.3 JS Bundle (includes Popper.js) -->
+    <!-- Bootstrap 5.2.3 JS Bundle [Placed right before ending <body> tag so HTML renders first] (includes Popper.js) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha256-lSABj6XYH05NydBq+1dvkMu6uiCc/MbLYOFGRkf3iQs=" crossorigin="anonymous"></script>
   </body>
 
 </html>
+
+<!-- 
+  FINAL CHECKS -
+
+  1✅ inspect .audit-card and verify box-sizing: border-box is active (inherited from Bootstrap Reboot) and body has margin: 0px.
+
+  2✅ Confirm bootstrap.min.css, all.min.css, custom.css, and bootstrap.bundle.min.js all return 200 status with zero console errors.
+
+  3✅ Verify there is zero horizontal scrolling and the sticky footer stays pinned to the bottom of the screen.
+
+  4✅ Verify there is zero horizontal scrolling and the sticky footer stays pinned to the bottom of the screen.
+-->
