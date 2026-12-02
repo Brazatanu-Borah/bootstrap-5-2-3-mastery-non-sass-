@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Day 2: Mobile-First Breakpoints &amp; 12-Column Grid Lab | FlowPulse</title>
+
+    <!-- LAYER 1: Version-Locked Bootstrap 5.2.3 CSS + SRI Security Hash (Carried from Day 1) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" integrity="sha256-wLz3iY/cO4e6vKZ4zRmo4+9XDpMcgKOvv/zEU3OMlRo=" crossorigin="anonymous" />
+
+    <!-- LAYER 2: Version-Locked Font Awesome 6.7.2 CSS (Carried from Day 1) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" integrity="sha256-dABdfBfUoC8vJUBOwGVdm8L9qlMWaHTIfXt+7GnZCIo=" crossorigin="anonymous" />
+
+    <!-- LAYER 3: Custom CSS3 (Loaded LAST to win the cascade) -->
+    <link rel="stylesheet" href="./css/custom.css" />
+  </head>
+
+  <body class="page-shell">
+
+
+    <!-- Semantic Header: Now aligned with .container so logo & badge match grid edges -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-link">
+          <i class="fa-solid fa-wave-square brand-icon" aria-hidden="true"></i>
+          <span>FlowPulse</span>
+        </a>
+
+        <span class="status-pill">
+          <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+          Day 2 &bull; 12-Column Grid Lab
+        </span>
+      </div>
+    </header>
+
+
+    <!-- Semantic Main Content Area -->
+    <main class="site-main">
+
+      <!-- .container replaces Day 1's manual .content-wrapper max-width CSS -->
+      <div class="container">
+
+        <section class="lab-intro">
+          <p class="eyebrow-label">Module 02 &bull; Grid Foundations</p>
+          <h1>Mobile-First Breakpoints &amp; 12-Column Flexbox Engine</h1>
+          <p class="intro-text">
+            Resize your browser viewport from <code>375px</code> (<code>xs</code>) up to <code>1440px</code> (<code>xxl</code>) to inspect how <code>.container</code>, <code>.row</code> (<code>display: flex; flex-wrap: wrap;</code>), and <code>.col-*</code> classes reflow elements without custom <code>@media</code> queries.
+          </p>
+        </section>
+
+
+        <!-- EXPERIMENT 1: Equal-Width Flexbox Auto-Layout (.col) -->
+        <section class="lab-section" aria-label="Equal Auto-Layout Columns">
+          <h2 class="lab-heading">
+            <i class="fa-solid fa-equals brand-icon" aria-hidden="true"></i>
+            1. Equal-Width Flexbox Auto-Columns (<code>.col</code> = <code>flex: 1 0 0%</code>)
+          </h2>
+          <!-- Every direct child of .row MUST be a .col or .col-* -->
+          <div class="row">
+            <div class="col">
+              <div class="grid-cell">
+                <strong>Auto Column 1</strong>
+                <span><code>.col</code> (33.33% width)</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="grid-cell">
+                <strong>Auto Column 2</strong>
+                <span><code>.col</code> (33.33% width)</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="grid-cell">
+                <strong>Auto Column 3</strong>
+                <span><code>.col</code> (33.33% width)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- EXPERIMENT 2: Mobile-First Multi-Breakpoint Cards -->
+        <section class="lab-section" aria-label="Multi-Breakpoint Responsive Cards">
+          <h2 class="lab-heading">
+            <i class="fa-solid fa-mobile-screen-button brand-icon" aria-hidden="true"></i>
+            2. Mobile-First Stacking (<code>.col-12 .col-md-6 .col-lg-3</code>)
+          </h2>
+          <div class="row">
+            <!-- xs (<768px): 12 cols (100%) | md (>=768px): 6 cols (50%) | lg (>=992px): 3 cols (25%) -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="grid-cell grid-cell-accent">
+                <strong>KPI Metric 01</strong>
+                <span><code>xs</code>: 12 &bull; <code>md</code>: 6 &bull; <code>lg</code>: 3</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="grid-cell grid-cell-accent">
+                <strong>KPI Metric 02</strong>
+                <span><code>xs</code>: 12 &bull; <code>md</code>: 6 &bull; <code>lg</code>: 3</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="grid-cell grid-cell-accent">
+                <strong>KPI Metric 03</strong>
+                <span><code>xs</code>: 12 &bull; <code>md</code>: 6 &bull; <code>lg</code>: 3</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="grid-cell grid-cell-accent">
+                <strong>KPI Metric 04</strong>
+                <span><code>xs</code>: 12 &bull; <code>md</code>: 6 &bull; <code>lg</code>: 3</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- EXPERIMENT 3: Asymmetric 8 / 4 Split (8 + 4 = 12 Columns) -->
+        <section class="lab-section" aria-label="Asymmetric Two-Column Split">
+          <h2 class="lab-heading">
+            <i class="fa-solid fa-columns brand-icon" aria-hidden="true"></i>
+            3. Asymmetric 8 / 4 Split (<code>.col-12 .col-lg-8</code> + <code>.col-12 .col-lg-4</code>)
+          </h2>
+          <div class="row">
+            <div class="col-12 col-lg-8">
+              <div class="grid-cell grid-cell-tall">
+                <strong>Primary Telemetry Canvas (<code>.col-lg-8</code> &bull; 66.67% on Desktop)</strong>
+                <span>Spans full width (<code>col-12</code>) on phones and tablets; locks into 8 of 12 columns at <code>992px</code> (<code>lg</code>) and wider.</span>
+              </div>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="grid-cell grid-cell-tall">
+                <strong>Live Alert Sidebar (<code>.col-lg-4</code> &bull; 33.33% on Desktop)</strong>
+                <span>Stacks cleanly underneath below <code>992px</code>; docks beside the primary canvas on laptops and desktops.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- EXPERIMENT 4: Vanilla Flexbox Centering Directly on .row -->
+        <section class="lab-section" aria-label="Centered Partial-Width Column">
+          <h2 class="lab-heading">
+            <i class="fa-solid fa-align-center brand-icon" aria-hidden="true"></i>
+            4. Flexbox Main-Axis Centering on <code>.row</code> (<code>.justify-content-center</code>)
+          </h2>
+          <!-- Because .row is display: flex, justify-content-center centers partial-width columns cleanly -->
+          <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+              <div class="grid-cell grid-cell-highlight">
+                <strong>Centered 6-Column Callout (<code>.col-12 .col-md-8 .col-lg-6</code>)</strong>
+                <span>Centered horizontally inside a 12-column <code>.row</code> without empty spacer divs or offset hacks.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+
+    <!-- Semantic Footer (Carried from Day 1, aligned to .container edges) -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>FlowPulse B2B SaaS Architecture</span>
+        <span><i class="fa-brands fa-github" aria-hidden="true"></i> Day 2 of 12</span>
+      </div>
+    </footer>
+
+
+
+
+
+    <!-- Bootstrap 5.2.3 Bundle JS (Carried from Day 1) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha256-lSABj6XYH05NydBq+1dvkMu6uiCc/MbLYOFGRkf3iQs=" crossorigin="anonymous"></script>
+  </body>
+
+</html>
+
+<!--
+  FINAL CHECKS -
+
+  1✅ At 375px (xs Mobile Portrait) >> Verify Experiment 2 stacks all 4 KPI cards vertically (12/12 columns) and Experiment 3 stacks the 8-col and 4-col boxes vertically with zero horizontal scrollbar.
+
+  2✅ At 768px (md Tablet) >> Inspect .container in DevTools Computed styles to confirm its max-width snaps to 720px, and verify Experiment 2 snaps into a 2x2 grid (col-md-6).
+
+  3✅ At 992px (lg Laptop) >> Confirm .container snaps to 960px, Experiment 2 snaps into 4 equal columns (col-lg-3), and Experiment 3 locks into the 8 / 4 side-by-side split (col-lg-8 + col-lg-4).
+-->
