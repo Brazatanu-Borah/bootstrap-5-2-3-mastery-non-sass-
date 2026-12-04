@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Module 02 (Day 2): Custom CSS3 (Zero Sass)
-   Builds directly on Day 1's 3-layer cascade & Vanilla Flexbox foundations.
+   Module 02 (Day 3): FlowPulse Asymmetric Bento Grid (Zero Sass)
+   Builds directly on Day 1 cascade & Day 2 12-column Flexbox foundations.
    ========================================================================== */
 
-/* Day 1 Sticky-Footer Page Shell */
+/* Day 1 & Day 2 Sticky-Footer Page Shell */
 .page-shell {
   display: flex;
   flex-direction: column;
@@ -73,8 +73,8 @@
   padding: 2.5rem 0;
 }
 
-.lab-intro {
-  max-width: 48rem;
+.section-intro {
+  max-width: 44rem;
   margin-bottom: 2.5rem;
 }
 
@@ -87,8 +87,7 @@
   margin-bottom: 0.5rem;
 }
 
-.section-intro h1,
-.lab-intro h1 {
+.section-intro h1 {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
@@ -100,55 +99,177 @@
   margin-bottom: 0;
 }
 
-.lab-section {
-  margin-bottom: 2.5rem;
+/* Bento Card Surfaces:
+   Zero margin-bottom needed on cards—Bootstrap's g-3 g-lg-4 handles all X/Y column spacing!
+   height: 100% fills the stretched Flexbox .col height cleanly. */
+.bento-wrapper {
+  margin-bottom: 3rem;
 }
 
-.lab-heading {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #212529;
-}
-
-/* Visual Grid Cell Boxes (Uses margin-bottom for stacked vertical spacing today) */
-.grid-cell {
+.bento-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  height: 100%;
   background-color: #ffffff;
-  border: 1px solid #ced4da;
-  border-radius: 0.625rem;
-  padding: 1.125rem 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
 
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: #b6d4fe;
+  box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.08);
+}
+
+.bento-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.bento-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.bento-card p {
+  color: #495057;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Featured & Dark Bento Surface Variants */
+.bento-card-featured {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f6ff 100%);
+  border-color: #cfe2ff;
+}
+
+.bento-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0d6efd;
+  background-color: #cfe2ff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50rem;
   margin-bottom: 1rem;
+}
 
-  font-size: 0.9375rem;
+.telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cfe2ff;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: #212529;
+}
+
+.telemetry-bar span {
+  margin-right: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.bento-card-dark {
+  background-color: #161b26;
+  border-color: #161b26;
+  color: #ffffff;
+}
+
+.bento-card-dark p {
+  color: #adb5bd;
+}
+
+.bento-card-dark:hover {
+  border-color: #0d6efd;
+}
+
+/* Icon Badges */
+.icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.icon-box-blue {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}
+
+.icon-box-green {
+  background-color: #e8f5e9;
+  color: #198754;
+}
+
+.icon-box-amber {
+  background-color: #fff3cd;
+  color: #b45309;
+}
+
+.icon-box-dark {
+  background-color: rgba(13, 110, 253, 0.2);
+  color: #6ea8fe;
+}
+
+/* Part B: .row-cols-* Uniform Connector Cards */
+.sub-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.connector-card {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.grid-cell:hover {
+.connector-card:hover {
   border-color: #0d6efd;
-  box-shadow: 0 0.25rem 0.75rem rgba(13, 110, 253, 0.08);
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.06);
 }
 
-.grid-cell span {
-  font-size: 0.8125rem;
+.connector-icon {
+  font-size: 1.5rem;
+  color: #212529;
+  margin-right: 0.875rem;
+  margin-top: 0.15rem;
+}
+
+.connector-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.connector-card p {
+  font-size: 0.875rem;
   color: #6c757d;
-  margin-top: 0.25rem;
+  margin-bottom: 0;
 }
 
-.grid-cell-accent {
-  border-left: 4px solid #0d6efd;
+/* Makes nested .row stretch vertically inside .col-lg-7 / .col-lg-5 */
+.bento-pillar {
+  display: flex;
+  flex-direction: column;
 }
-
-.grid-cell-tall {
-  min-height: 7.5rem;
-}
-
-.grid-cell-highlight {
-  background-color: #f1f6ff;
-  border-color: #9ec5fe;
-  text-align: center;
+.bento-pillar > .row {
+  flex-grow: 1;
 }
